@@ -1,0 +1,50 @@
+@keyframes slide-in {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(1000px);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    width: 0;
+    margin-right: 0;
+  }
+}
+
+.container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid black;
+  width: 1000px;
+  height: 200px;
+  padding: 12px;
+  margin: 2rem;
+
+  .item {
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    width: 100px;
+    height: 190px;
+    margin-right: 8px;
+    overflow: hidden;
+    animation: slide-in 300ms ease-out backwards;
+
+    &.first {
+      animation: slide-in-from-right 300ms ease-out backwards;
+    }
+
+    &.leaving {
+      animation: slide-out 300ms ease-out forwards;
+    }
+  }
+}
